@@ -14,8 +14,10 @@ the SBOM tool has an exact version. Pinned on 2026-11-08:
 | `actions/checkout` | every workflow (18 uses) | `3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 |
 | `actions/upload-artifact` | `interop-manual.yml`, `spec-drift.yml`, `ci.yml` `fuzz` (as in `release.yml`) | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2 |
 | `EmbarkStudios/cargo-deny-action` | `ci.yml` | `3c6349835b2b7b196a839186cb8b78e02f7b5f25` | v2.1.1 |
-| `taiki-e/install-action` | `ci.yml` (3 uses, `with: tool:`) | `5488ac5a951645ce95062214902ac4b6bc1a1037` | v2.87.32 |
+| `taiki-e/install-action` | `ci.yml` (3 uses, exact `with: tool:` versions) | `b581dad4aab2de49d9f6c9a8dfadeeef765c8960` | v2.90.13 |
 | `dtolnay/rust-toolchain` | every workflow that builds (10 uses) | `683b588c487a69d01f6c6ddf40f036ff682cc2c8` | v1 |
+| `cargo-audit` | `ci.yml` `audit` (`tool: cargo-audit@0.23.0`) | `0.23.0` | 0.23.0 |
+| `cargo-semver-checks` | `ci.yml` `semver` (`tool: cargo-semver-checks@0.52.0`) | `0.52.0` | 0.52.0 |
 | `cargo-llvm-cov` | `ci.yml` `coverage` (`tool: cargo-llvm-cov@0.9.1`) | `0.9.1` | 0.9.1 |
 | `cargo-fuzz` | `ci.yml` `fuzz` (`cargo install --locked`) | `0.13.2` | 0.13.2 |
 | nightly Rust | `ci.yml` `fuzz` (`toolchain:`) | `nightly-2026-11-08` | |
@@ -191,3 +193,12 @@ policy. All job names, triggers, matrices and gate thresholds stay unchanged.
 Cold caches add transfer costs; warm savings need measurement after master
 first populates caches. Full target directories cost more storage than a
 dependency-pruned cache and may be evicted sooner.
+
+## Pending install refresh
+
+The v2.90.13 release was published 2026-12-03T23:44:18Z. The workflow SHA and table
+are updated together; the tag commit and dereferenced tag ref agree. Keep this
+change unmerged until 2026-12-17T23:44:18Z under the two-week rule.
+
+The audit and semver-checks tools now request exact versions, matching the
+reviewed action manifests, so future manifest defaults cannot change them.
