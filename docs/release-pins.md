@@ -20,7 +20,7 @@ the SBOM tool has an exact version. Pinned on 2026-11-08:
 | `cargo-fuzz` | `ci.yml` `fuzz` (`cargo install --locked`) | `0.13.2` | 0.13.2 |
 | nightly Rust | `ci.yml` `fuzz` (`toolchain:`) | `nightly-2026-11-08` | |
 | `ossf/scorecard-action` | `scorecard.yml` | `fa7117db83c52d787ae5a89f350999701505d78e` | v2.5.0 |
-| `github/codeql-action` (`upload-sarif`, `init`, `analyze`) | `scorecard.yml`, `codeql.yml` | `33d7b85da1a04171e211befe2c739303b9a4c066` | v4.39.3 |
+| `github/codeql-action` (`upload-sarif`, `init`, `analyze`) | `scorecard.yml`, `codeql.yml` | `915412ff23e8b7659517e607487dbeae018f2934` | v4.39.5 |
 | runner images | `release.yml` | `ubuntu-24.04`, `ubuntu-24.04-arm`, `macos-15`, `windows-2022` | |
 
 On 2026-11-09 `actions/checkout` and `actions/upload-artifact` were moved to
@@ -191,3 +191,9 @@ policy. All job names, triggers, matrices and gate thresholds stay unchanged.
 Cold caches add transfer costs; warm savings need measurement after master
 first populates caches. Full target directories cost more storage than a
 dependency-pruned cache and may be evicted sooner.
+
+## Pending codeql refresh
+
+The v4.39.5 release was published 2026-11-24T14:58:24Z. The workflow SHA and table
+are updated together; the tag commit and dereferenced tag ref agree. Keep this
+change unmerged until 2026-12-08T14:58:24Z under the two-week rule.
