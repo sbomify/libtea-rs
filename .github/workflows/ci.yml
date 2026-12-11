@@ -272,9 +272,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install cargo-audit
-        uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
-          tool: cargo-audit
+          tool: cargo-audit@0.23.0
       - name: Audit
         run: cargo audit
 
@@ -313,9 +313,9 @@ jobs:
           key: ${{ runner.os }}-${{ github.job }}-${{ runner.arch }}-stable-${{ steps.compiler.outputs.id }}-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-${{ github.job }}-${{ runner.arch }}-stable-${{ steps.compiler.outputs.id }}-
       - name: Install cargo-semver-checks
-        uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
-          tool: cargo-semver-checks
+          tool: cargo-semver-checks@0.52.0
       - name: Check publishable crates against crates.io
         run: |
           set -euo pipefail
@@ -383,7 +383,7 @@ jobs:
           key: ${{ runner.os }}-${{ github.job }}-${{ runner.arch }}-stable-${{ steps.compiler.outputs.id }}-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-${{ github.job }}-${{ runner.arch }}-stable-${{ steps.compiler.outputs.id }}-
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           tool: cargo-llvm-cov@0.9.1
       - name: Measure line coverage
