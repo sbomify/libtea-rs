@@ -13,7 +13,7 @@ the SBOM tool has an exact version. Pinned on 2026-11-08:
 | `actions/cache` (`restore`, `save`) | `action.yml`, `ci.yml` | `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` | v6.1.0 |
 | `actions/checkout` | every workflow (18 uses) | `3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 |
 | `actions/upload-artifact` | `interop-manual.yml`, `spec-drift.yml`, `ci.yml` `fuzz` (as in `release.yml`) | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2 |
-| `EmbarkStudios/cargo-deny-action` | `ci.yml` | `3c6349835b2b7b196a839186cb8b78e02f7b5f25` | v2.1.1 |
+| `EmbarkStudios/cargo-deny-action` | `ci.yml` | `bb119f768ea239e765aeaef5769558d4f21213aa` | v2.1.5 |
 | `taiki-e/install-action` | `ci.yml` (3 uses, `with: tool:`) | `5488ac5a951645ce95062214902ac4b6bc1a1037` | v2.87.32 |
 | `dtolnay/rust-toolchain` | every workflow that builds (10 uses) | `683b588c487a69d01f6c6ddf40f036ff682cc2c8` | v1 |
 | `cargo-llvm-cov` | `ci.yml` `coverage` (`tool: cargo-llvm-cov@0.9.1`) | `0.9.1` | 0.9.1 |
@@ -191,3 +191,13 @@ policy. All job names, triggers, matrices and gate thresholds stay unchanged.
 Cold caches add transfer costs; warm savings need measurement after master
 first populates caches. Full target directories cost more storage than a
 dependency-pruned cache and may be evicted sooner.
+
+## Pending deny refresh
+
+The v2.1.5 release was published 2026-11-27T15:47:58Z. The workflow SHA and table
+are updated together; the tag commit and dereferenced tag ref agree. Keep this
+change unmerged until 2026-12-11T15:47:58Z under the two-week rule.
+
+cargo-deny 0.22 changes the default unmaintained-advisory scope from `all` to
+`workspace`. `deny.toml` now sets `all` explicitly to preserve existing coverage
+of transitive dependencies. No advisory is ignored.

@@ -1,6 +1,8 @@
 [advisories]
 version = 2
 yanked = "deny"
+# Preserve the pre-0.22 cargo-deny default across transitive dependencies.
+unmaintained = "all"
 
 [licenses]
 version = 2
