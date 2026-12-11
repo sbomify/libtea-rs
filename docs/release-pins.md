@@ -14,7 +14,7 @@ the SBOM tool has an exact version. Pinned on 2026-11-08:
 | `actions/checkout` | every workflow (18 uses) | `3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 |
 | `actions/upload-artifact` | `interop-manual.yml`, `spec-drift.yml`, `ci.yml` `fuzz` (as in `release.yml`) | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2 |
 | `EmbarkStudios/cargo-deny-action` | `ci.yml` | `3c6349835b2b7b196a839186cb8b78e02f7b5f25` | v2.1.1 |
-| `taiki-e/install-action` | `ci.yml` (3 uses, `with: tool:`) | `5488ac5a951645ce95062214902ac4b6bc1a1037` | v2.87.32 |
+| `taiki-e/install-action` | `ci.yml` (3 uses, `with: tool:`) | `ba5e746c23a7afe3397118297613968c6e2d46e6` | v2.90.16 |
 | `dtolnay/rust-toolchain` | every workflow that builds (10 uses) | `683b588c487a69d01f6c6ddf40f036ff682cc2c8` | v1 |
 | `cargo-llvm-cov` | `ci.yml` `coverage` (`tool: cargo-llvm-cov@0.9.1`) | `0.9.1` | 0.9.1 |
 | `cargo-fuzz` | `ci.yml` `fuzz` (`cargo install --locked`) | `0.13.2` | 0.13.2 |
